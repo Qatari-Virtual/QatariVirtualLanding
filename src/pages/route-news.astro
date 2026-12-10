@@ -18,7 +18,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B1538]/10 text-[#8B1538] text-xs font-bold uppercase tracking-wider mb-3">
               <span class="w-2 h-2 rounded-full bg-[#8B1538] animate-pulse"></span>
-              <span id="feedStatusBadge">Live Discord Feed • Route News</span>
+              <span id="feedStatusBadge">Live OryxGate Feed • Route News</span>
             </div>
             <h1 class="text-4xl sm:text-5xl font-bold text-[#8B1538]">Route News</h1>
           </div>
@@ -28,7 +28,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
         </div>
 
         <p class="max-w-3xl text-lg text-gray-600 leading-relaxed">
-          Track the latest additions to Qatari Virtual’s global network—including new destinations, frequency updates, aircraft changes, and codeshare expansions—synced directly from our Discord Route News channel.
+          Track the latest additions to Qatari Virtual’s global network—including new destinations, frequency updates, aircraft changes, and codeshare expansions—delivered through our OryxGate Route News feed.
         </p>
 
         <div class="flex flex-wrap gap-3 mt-4">
@@ -94,7 +94,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
           <button
             id="refreshFeedBtn"
             type="button"
-            title="Fetch latest route updates from Discord"
+            title="Fetch latest route updates from OryxGate"
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[#fcfafb] text-[#8B1538] border border-[#ead9df] hover:border-[#8B1538] hover:bg-[#fdf8f9] transition cursor-pointer"
           >
             <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -105,7 +105,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
         </div>
       </div>
 
-      <!-- Setup Notice Banner (Only visible if DISCORD_ROUTE_NEWS_CHANNEL_ID hasn't been added yet) -->
+      <!-- Setup Notice Banner (Visible when the OryxGate feed is unavailable) -->
       <div
         id="setupNoticeBanner"
         class={initialConfigured ? "hidden" : "mb-8 rounded-2xl border border-[#8B1538]/25 bg-[#fdf8f9] p-5 text-sm text-gray-700"}
@@ -113,15 +113,9 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p class="font-bold text-[#8B1538] text-base mb-1">
-              Connect Your Discord Route News Channel
+              Live Feed Temporarily Unavailable
             </p>
-            <p class="text-gray-600 leading-relaxed">
-              Add{" "}
-              <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">DISCORD_ROUTE_NEWS_CHANNEL_ID</code>{" "}
-              to your <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">.env</code> (and Cloudflare Pages environment variables) alongside your existing{" "}
-              <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">DISCORD_BOT_TOKEN</code> and{" "}
-              <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">DISCORD_GUILD_ID</code>.
-            </p>
+            <p class="text-gray-600 leading-relaxed">Showing sample Qatari Virtual route news. Live updates will appear automatically when the OryxGate feed is available.</p>
           </div>
         </div>
       </div>
@@ -435,11 +429,11 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
       const response = await fetch("/api/route-news");
       if (response.ok) {
         const data = await response.json();
-        if (data.configured && Array.isArray(data.posts) && data.posts.length > 0) {
+        if (data.configured && Array.isArray(data.posts)) {
           allPosts = data.posts;
           if (setupBanner) setupBanner.classList.add("hidden");
           if (feedStatusBadge) {
-            feedStatusBadge.textContent = "Live Discord Feed • Route News";
+            feedStatusBadge.textContent = "Live OryxGate Feed • Route News";
           }
           renderFeed();
         }

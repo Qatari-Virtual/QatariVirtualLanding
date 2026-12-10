@@ -18,7 +18,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B1538]/10 text-[#8B1538] text-xs font-bold uppercase tracking-wider mb-3">
               <span class="w-2 h-2 rounded-full bg-[#8B1538] animate-pulse"></span>
-              <span id="feedStatusBadge">Live Discord Feed • #announcements</span>
+              <span id="feedStatusBadge">Live OryxGate Feed • #announcements</span>
             </div>
             <h1 class="text-4xl sm:text-5xl font-bold text-[#8B1538]">Announcements</h1>
           </div>
@@ -28,7 +28,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
         </div>
 
         <p class="max-w-3xl text-lg text-gray-600 leading-relaxed">
-          Stay up to date with Qatari Virtual’s latest operational news, community milestones, special events, and tour launches—synced directly from our official Discord announcement channel. Every post links straight to the original Discord message.
+          Stay up to date with Qatari Virtual’s latest operational news, community milestones, special events, and tour launches—delivered through our OryxGate announcement feed. Every post links straight to the original Discord message.
         </p>
       </div>
 
@@ -79,7 +79,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
           <button
             id="refreshFeedBtn"
             type="button"
-            title="Fetch latest messages from Discord"
+            title="Fetch latest announcements from OryxGate"
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[#fcfafb] text-[#8B1538] border border-[#ead9df] hover:border-[#8B1538] hover:bg-[#fdf8f9] transition cursor-pointer"
           >
             <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -90,7 +90,7 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
         </div>
       </div>
 
-      <!-- Setup Notice Banner (Only visible if Discord credentials haven't been added yet) -->
+      <!-- Setup Notice Banner (Visible when the OryxGate feed is unavailable) -->
       <div
         id="setupNoticeBanner"
         class={initialConfigured ? "hidden" : "mb-8 rounded-2xl border border-[#8B1538]/25 bg-[#fdf8f9] p-5 text-sm text-gray-700"}
@@ -98,15 +98,9 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p class="font-bold text-[#8B1538] text-base mb-1">
-              Connect Your Discord Announcements Channel
+              Live Feed Temporarily Unavailable
             </p>
-            <p class="text-gray-600 leading-relaxed">
-              Showing sample Qatari Virtual announcements. To stream live messages from your Discord server, set{" "}
-              <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">DISCORD_BOT_TOKEN</code>,{" "}
-              <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">DISCORD_CHANNEL_ID</code>, and{" "}
-              <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">DISCORD_GUILD_ID</code>{" "}
-              in your <code class="px-1.5 py-0.5 rounded bg-white border border-[#ead9df] text-[#8B1538] font-mono text-xs">.env</code> (and Cloudflare Pages environment variables).
-            </p>
+            <p class="text-gray-600 leading-relaxed">Showing sample Qatari Virtual announcements. Live updates will appear automatically when the OryxGate feed is available.</p>
           </div>
         </div>
       </div>
@@ -425,11 +419,11 @@ const { posts: initialPosts, configured: initialConfigured } = await fetchDiscor
       const response = await fetch("/api/announcements");
       if (response.ok) {
         const data = await response.json();
-        if (data.configured && Array.isArray(data.posts) && data.posts.length > 0) {
+        if (data.configured && Array.isArray(data.posts)) {
           allPosts = data.posts;
           if (setupBanner) setupBanner.classList.add("hidden");
           if (feedStatusBadge) {
-            feedStatusBadge.textContent = "Live Discord Feed • #announcements";
+            feedStatusBadge.textContent = "Live OryxGate Feed • #announcements";
           }
           renderFeed();
         }
